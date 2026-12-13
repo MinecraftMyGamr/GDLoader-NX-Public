@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <stdarg.h>
 
-#define LOADER_VERSION "0.6.8"
+#define LOADER_VERSION "0.6.9"
 #define GD_PACKAGE "com.robtopx.geometryjump"
 
 extern char g_base_dir[256];   /* e.g. "/switch/gdash" (no "sdmc:" prefix) */

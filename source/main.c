@@ -296,18 +296,28 @@ static u64 g_rstop[3];                         /* stop time (ms) per device, 0 =
 static float g_ramp[3];
 static Mutex g_rmutex;
 
-static void rumble_send(int d, float amp) {
+/* (re)initialize the vibration handles of a device when its controller style changes; returns 1 if usable.
+   Done ahead of time from the main loop: the first value sent right after hidInitializeVibrationDevices is lost. */
+static int rumble_ensure(int d) {
   u32 set = hidGetNpadStyleSet(g_rid[d]), style = 0;
   static const u32 order[] = { HidNpadStyleTag_NpadHandheld, HidNpadStyleTag_NpadFullKey, HidNpadStyleTag_NpadJoyDual,
                                HidNpadStyleTag_NpadJoyLeft, HidNpadStyleTag_NpadJoyRight };
   for (int i = 0; i < 5 && !style; i++) if (set & order[i]) style = order[i];
   RumbleDev *r = &g_rdev[d];
-  if (!style) { r->style = 0; return; }
-  if (r->style != style) {
-    r->n = (style & (HidNpadStyleTag_NpadJoyLeft | HidNpadStyleTag_NpadJoyRight)) ? 1 : 2;
-    if (R_FAILED(hidInitializeVibrationDevices(r->h, r->n, g_rid[d], (HidNpadStyleTag)style))) { r->style = 0; return; }
-    r->style = style;
-  }
+  if (!style) { r->style = 0; return 0; }
+  if (r->style == style) return 1;
+  r->n = (style & (HidNpadStyleTag_NpadJoyLeft | HidNpadStyleTag_NpadJoyRight)) ? 1 : 2;
+  if (R_FAILED(hidInitializeVibrationDevices(r->h, r->n, g_rid[d], (HidNpadStyleTag)style))) { r->style = 0; return 0; }
+  r->style = style;
+  HidVibrationValue z[2];
+  for (int i = 0; i < 2; i++) { z[i].amp_low = 0; z[i].freq_low = 160.0f; z[i].amp_high = 0; z[i].freq_high = 320.0f; }
+  hidSendVibrationValues(r->h, z, r->n);   /* wake the motors up with a silent value */
+  return 1;
+}
+
+static void rumble_send(int d, float amp) {
+  if (!rumble_ensure(d)) return;
+  RumbleDev *r = &g_rdev[d];
   HidVibrationValue v[2];
   for (int i = 0; i < 2; i++) { v[i].amp_low = amp; v[i].freq_low = 160.0f; v[i].amp_high = amp; v[i].freq_high = 320.0f; }
   hidSendVibrationValues(r->h, v, r->n);
@@ -335,6 +345,8 @@ void gdloader_rumble(int player, float amp, int ms) {
 static void rumble_tick(int stop_all) {
   u64 t = now_ms();
   mutexLock(&g_rmutex);
+  static int prep;
+  if (!stop_all && ++prep >= 30) { prep = 0; for (int d = 0; d < 3; d++) if (!g_rstop[d]) rumble_ensure(d); }
   for (int d = 0; d < 3; d++)
     if (g_rstop[d] && (stop_all || t >= g_rstop[d])) { rumble_send(d, 0.0f); g_rstop[d] = 0; g_ramp[d] = 0; }
   mutexUnlock(&g_rmutex);

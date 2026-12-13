@@ -5,41 +5,41 @@
 	},
 	"id": "minecraftmygamr.switch-optimizer",
 	"name": "Switch Optimizer",
-	"version": "v1.4.0",
+	"version": "v1.4.1",
 	"developer": "MinecraftMyGamr",
 	"description": "Optimizaciones para GD en Nintendo Switch (GDLoader-NX)",
 	"settings": {
 		"keep-level-textures": {
 			"type": "bool",
 			"name": "Conservar texturas de nivel",
-			"description": "GD descarga el fondo, el suelo, la decoración y el efecto de muerte del nivel al salir, y luego vuelve a decodificar sus PNG. Mantenerlos en memoria reduce el tirón al entrar y salir de niveles.",
+			"description": "GD descarga el fondo, el suelo, la decoracion y el efecto de muerte del nivel al salir, y luego vuelve a decodificar sus PNG. Mantenerlos en memoria reduce el tiron al entrar y salir de niveles.",
 			"default": true
 		},
 		"texture-cache-size": {
 			"type": "int",
 			"name": "Texturas conservadas",
-			"description": "Cuántas texturas de nivel se guardan como máximo (las más antiguas se liberan).",
+			"description": "Cuantas texturas de nivel se guardan como maximo (las mas antiguas se liberan).",
 			"default": 24,
 			"min": 4,
 			"max": 96
 		},
 		"max-particles": {
 			"type": "int",
-			"name": "Máximo de partículas por emisor",
-			"description": "Limita las partículas de cada emisor en niveles pesados. 0 = sin límite (como el juego original).",
+			"name": "Maximo de particulas por emisor",
+			"description": "Limita las particulas de cada emisor en niveles pesados. 0 = sin limite (como el juego original).",
 			"default": 0,
 			"min": 0,
 			"max": 1000
 		},
 		"rumble-title": {
 			"type": "title",
-			"name": "Vibración",
-			"description": "Necesita GDLoader-NX 0.6.8 o más nuevo. Todo viene apagado: activa los eventos que quieras y ajusta su intensidad."
+			"name": "Vibracion",
+			"description": "Necesita GDLoader-NX 0.6.8 o mas nuevo. Todo viene apagado: activa los eventos que quieras y ajusta su intensidad."
 		},
 		"rumble-duration": {
 			"type": "int",
-			"name": "Duración de la vibración (%)",
-			"description": "Multiplica lo que dura cada vibración. 100 = normal.",
+			"name": "Duracion de la vibracion (%)",
+			"description": "Multiplica lo que dura cada vibracion. 100 = normal.",
 			"default": 100,
 			"min": 25,
 			"max": 300,
@@ -160,13 +160,13 @@
 		},
 		"ev-1": {
 			"type": "bool",
-			"name": "Aterrizaje mínimo",
-			"description": "Vibrar con: aterrizaje mínimo (el mismo evento que usa el trigger Event).",
+			"name": "Aterrizaje minimo",
+			"description": "Vibrar con: aterrizaje minimo (el mismo evento que usa el trigger Event).",
 			"default": false
 		},
 		"ev-1-power": {
 			"type": "int",
-			"name": "Aterrizaje mínimo: intensidad (%)",
+			"name": "Aterrizaje minimo: intensidad (%)",
 			"default": 50,
 			"min": 5,
 			"max": 100,
@@ -280,13 +280,13 @@
 		},
 		"ev-65": {
 			"type": "bool",
-			"name": "Caída baja",
-			"description": "Vibrar con: caída baja (el mismo evento que usa el trigger Event).",
+			"name": "Caida baja",
+			"description": "Vibrar con: caida baja (el mismo evento que usa el trigger Event).",
 			"default": false
 		},
 		"ev-65-power": {
 			"type": "int",
-			"name": "Caída baja: intensidad (%)",
+			"name": "Caida baja: intensidad (%)",
 			"default": 50,
 			"min": 5,
 			"max": 100,
@@ -300,13 +300,13 @@
 		},
 		"ev-66": {
 			"type": "bool",
-			"name": "Caída media",
-			"description": "Vibrar con: caída media (el mismo evento que usa el trigger Event).",
+			"name": "Caida media",
+			"description": "Vibrar con: caida media (el mismo evento que usa el trigger Event).",
 			"default": false
 		},
 		"ev-66-power": {
 			"type": "int",
-			"name": "Caída media: intensidad (%)",
+			"name": "Caida media: intensidad (%)",
 			"default": 50,
 			"min": 5,
 			"max": 100,
@@ -320,13 +320,13 @@
 		},
 		"ev-67": {
 			"type": "bool",
-			"name": "Caída alta",
-			"description": "Vibrar con: caída alta (el mismo evento que usa el trigger Event).",
+			"name": "Caida alta",
+			"description": "Vibrar con: caida alta (el mismo evento que usa el trigger Event).",
 			"default": false
 		},
 		"ev-67-power": {
 			"type": "int",
-			"name": "Caída alta: intensidad (%)",
+			"name": "Caida alta: intensidad (%)",
 			"default": 50,
 			"min": 5,
 			"max": 100,
@@ -340,13 +340,13 @@
 		},
 		"ev-68": {
 			"type": "bool",
-			"name": "Caída muy alta",
-			"description": "Vibrar con: caída muy alta (el mismo evento que usa el trigger Event).",
+			"name": "Caida muy alta",
+			"description": "Vibrar con: caida muy alta (el mismo evento que usa el trigger Event).",
 			"default": false
 		},
 		"ev-68-power": {
 			"type": "int",
-			"name": "Caída muy alta: intensidad (%)",
+			"name": "Caida muy alta: intensidad (%)",
 			"default": 50,
 			"min": 5,
 			"max": 100,
@@ -444,13 +444,13 @@
 		},
 		"ev-18": {
 			"type": "bool",
-			"name": "Teletransporte de la araña",
-			"description": "Vibrar con: teletransporte de la araña (el mismo evento que usa el trigger Event).",
+			"name": "Teletransporte de la arana",
+			"description": "Vibrar con: teletransporte de la arana (el mismo evento que usa el trigger Event).",
 			"default": false
 		},
 		"ev-18-power": {
 			"type": "int",
-			"name": "Teletransporte de la araña: intensidad (%)",
+			"name": "Teletransporte de la arana: intensidad (%)",
 			"default": 50,
 			"min": 5,
 			"max": 100,
@@ -728,13 +728,13 @@
 		},
 		"ev-39": {
 			"type": "bool",
-			"name": "Orbe de caída",
-			"description": "Vibrar con: orbe de caída (el mismo evento que usa el trigger Event).",
+			"name": "Orbe de caida",
+			"description": "Vibrar con: orbe de caida (el mismo evento que usa el trigger Event).",
 			"default": false
 		},
 		"ev-39-power": {
 			"type": "int",
-			"name": "Orbe de caída: intensidad (%)",
+			"name": "Orbe de caida: intensidad (%)",
 			"default": 50,
 			"min": 5,
 			"max": 100,
@@ -808,13 +808,13 @@
 		},
 		"ev-43": {
 			"type": "bool",
-			"name": "Orbe de araña",
-			"description": "Vibrar con: orbe de araña (el mismo evento que usa el trigger Event).",
+			"name": "Orbe de arana",
+			"description": "Vibrar con: orbe de arana (el mismo evento que usa el trigger Event).",
 			"default": false
 		},
 		"ev-43-power": {
 			"type": "int",
-			"name": "Orbe de araña: intensidad (%)",
+			"name": "Orbe de arana: intensidad (%)",
 			"default": 50,
 			"min": 5,
 			"max": 100,
@@ -952,13 +952,13 @@
 		},
 		"ev-49": {
 			"type": "bool",
-			"name": "Pad de araña",
-			"description": "Vibrar con: pad de araña (el mismo evento que usa el trigger Event).",
+			"name": "Pad de arana",
+			"description": "Vibrar con: pad de arana (el mismo evento que usa el trigger Event).",
 			"default": false
 		},
 		"ev-49-power": {
 			"type": "int",
-			"name": "Pad de araña: intensidad (%)",
+			"name": "Pad de arana: intensidad (%)",
 			"default": 50,
 			"min": 5,
 			"max": 100,
@@ -1156,13 +1156,13 @@
 		},
 		"ev-32": {
 			"type": "bool",
-			"name": "Portal de araña",
-			"description": "Vibrar con: portal de araña (el mismo evento que usa el trigger Event).",
+			"name": "Portal de arana",
+			"description": "Vibrar con: portal de arana (el mismo evento que usa el trigger Event).",
 			"default": false
 		},
 		"ev-32-power": {
 			"type": "int",
-			"name": "Portal de araña: intensidad (%)",
+			"name": "Portal de arana: intensidad (%)",
 			"default": 50,
 			"min": 5,
 			"max": 100,
@@ -1296,13 +1296,13 @@
 		},
 		"ev-55": {
 			"type": "bool",
-			"name": "Portal de tamaño normal",
-			"description": "Vibrar con: portal de tamaño normal (el mismo evento que usa el trigger Event).",
+			"name": "Portal de tamano normal",
+			"description": "Vibrar con: portal de tamano normal (el mismo evento que usa el trigger Event).",
 			"default": false
 		},
 		"ev-55-power": {
 			"type": "int",
-			"name": "Portal de tamaño normal: intensidad (%)",
+			"name": "Portal de tamano normal: intensidad (%)",
 			"default": 50,
 			"min": 5,
 			"max": 100,
@@ -1460,13 +1460,13 @@
 		},
 		"ev-63": {
 			"type": "bool",
-			"name": "Recoger un ítem",
-			"description": "Vibrar con: recoger un ítem (el mismo evento que usa el trigger Event).",
+			"name": "Recoger un item",
+			"description": "Vibrar con: recoger un item (el mismo evento que usa el trigger Event).",
 			"default": false
 		},
 		"ev-63-power": {
 			"type": "int",
-			"name": "Recoger un ítem: intensidad (%)",
+			"name": "Recoger un item: intensidad (%)",
 			"default": 50,
 			"min": 5,
 			"max": 100,
