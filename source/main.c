@@ -286,6 +286,59 @@ static volatile uint64_t g_frame;
 static volatile int g_lvl_input;
 static volatile uint64_t g_lvl_poll_frame = (uint64_t)-1000;
 int gdloader_level_input(void) { g_lvl_poll_frame = g_frame; return g_lvl_input; }
+
+/* HD rumble for the Switch Optimizer mod (its vibration settings decide when and how strong).
+   player 1 -> handheld + controller 1; player 2 -> controller 2 in a 2-player level, else player 1's. */
+typedef struct { u32 style; int n; HidVibrationDeviceHandle h[2]; } RumbleDev;
+static RumbleDev g_rdev[3];                    /* handheld, No1, No2 */
+static const HidNpadIdType g_rid[3] = { HidNpadIdType_Handheld, HidNpadIdType_No1, HidNpadIdType_No2 };
+static u64 g_rstop[3];                         /* stop time (ms) per device, 0 = idle */
+static float g_ramp[3];
+static Mutex g_rmutex;
+
+static void rumble_send(int d, float amp) {
+  u32 set = hidGetNpadStyleSet(g_rid[d]), style = 0;
+  static const u32 order[] = { HidNpadStyleTag_NpadHandheld, HidNpadStyleTag_NpadFullKey, HidNpadStyleTag_NpadJoyDual,
+                               HidNpadStyleTag_NpadJoyLeft, HidNpadStyleTag_NpadJoyRight };
+  for (int i = 0; i < 5 && !style; i++) if (set & order[i]) style = order[i];
+  RumbleDev *r = &g_rdev[d];
+  if (!style) { r->style = 0; return; }
+  if (r->style != style) {
+    r->n = (style & (HidNpadStyleTag_NpadJoyLeft | HidNpadStyleTag_NpadJoyRight)) ? 1 : 2;
+    if (R_FAILED(hidInitializeVibrationDevices(r->h, r->n, g_rid[d], (HidNpadStyleTag)style))) { r->style = 0; return; }
+    r->style = style;
+  }
+  HidVibrationValue v[2];
+  for (int i = 0; i < 2; i++) { v[i].amp_low = amp; v[i].freq_low = 160.0f; v[i].amp_high = amp; v[i].freq_high = 320.0f; }
+  hidSendVibrationValues(r->h, v, r->n);
+}
+
+void gdloader_rumble(int player, float amp, int ms) {
+  if (amp <= 0.0f || ms <= 0) return;
+  if (amp > 1.0f) amp = 1.0f;
+  if (ms > 2000) ms = 2000;
+  int devs[2], n = 0;
+  if (player == 2 && g_two_active) devs[n++] = 2;
+  else { devs[n++] = 0; devs[n++] = 1; }
+  u64 end = now_ms() + ms;
+  mutexLock(&g_rmutex);
+  for (int i = 0; i < n; i++) {
+    int d = devs[i];
+    if (g_rstop[d] && amp < g_ramp[d]) amp = g_ramp[d];   /* a stronger buzz still running wins */
+    rumble_send(d, amp);
+    g_ramp[d] = amp;
+    if (end > g_rstop[d]) g_rstop[d] = end;
+  }
+  mutexUnlock(&g_rmutex);
+}
+
+static void rumble_tick(int stop_all) {
+  u64 t = now_ms();
+  mutexLock(&g_rmutex);
+  for (int d = 0; d < 3; d++)
+    if (g_rstop[d] && (stop_all || t >= g_rstop[d])) { rumble_send(d, 0.0f); g_rstop[d] = 0; g_ramp[d] = 0; }
+  mutexUnlock(&g_rmutex);
+}
 static volatile int g_quit;
 static Thread g_watchdog;
 
@@ -733,6 +786,7 @@ static void game_main(void *arg) {
     if (want_two && !g_two_active && !g_two_tried) { g_two_tried = 1; two_player_setup(); }
     if (!want_two) { g_two_tried = 0; g_quit_level_req = 0; if (g_two_active) two_player_restore(); }
     if (!g_two_active && (frame % 15) == 0) solo_update();
+    rumble_tick(0);
     padUpdate(&g_pad);
     if (g_two_active) padUpdate(&g_pad2);
     int single_mode = g_two_active || g_solo;
@@ -899,6 +953,7 @@ static void game_main(void *arg) {
   /* like Android going to background: GD saves its data in applicationDidEnterBackground */
   g_frames_drawn = frame > 0;
   do_pause("exit");
+  rumble_tick(1);
   threads_wait_saves(20000);
   appletUnhook(&g_focus_cookie);
   if (frame < 1800) geode_guard_clear();     /* clean exit counts as stable */

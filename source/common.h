@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <stdarg.h>
 
-#define LOADER_VERSION "0.6.7"
+#define LOADER_VERSION "0.6.8"
 #define GD_PACKAGE "com.robtopx.geometryjump"
 
 extern char g_base_dir[256];   /* e.g. "/switch/gdash" (no "sdmc:" prefix) */
@@ -56,6 +56,7 @@ const char *jni_str(jobject o);
 extern volatile int g_ime_req;
 int gdloader_poll_quit(void);
 int gdloader_level_input(void);
+void gdloader_rumble(int player, float amp, int ms);
 void prefs_load(void);
 
 /* cursor.c / main.c */

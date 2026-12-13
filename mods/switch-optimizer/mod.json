@@ -5,7 +5,7 @@
 	},
 	"id": "minecraftmygamr.switch-optimizer",
 	"name": "Switch Optimizer",
-	"version": "v1.3.0",
+	"version": "v1.4.0",
 	"developer": "MinecraftMyGamr",
 	"description": "Optimizaciones para GD en Nintendo Switch (GDLoader-NX)",
 	"settings": {
@@ -30,6 +30,1597 @@
 			"default": 0,
 			"min": 0,
 			"max": 1000
+		},
+		"rumble-title": {
+			"type": "title",
+			"name": "Vibración",
+			"description": "Necesita GDLoader-NX 0.6.8 o más nuevo. Todo viene apagado: activa los eventos que quieras y ajusta su intensidad."
+		},
+		"rumble-duration": {
+			"type": "int",
+			"name": "Duración de la vibración (%)",
+			"description": "Multiplica lo que dura cada vibración. 100 = normal.",
+			"default": 100,
+			"min": 25,
+			"max": 300,
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 25,
+				"input": true
+			}
+		},
+		"vib-title-death": {
+			"type": "title",
+			"name": "Muerte, nivel y sonido"
+		},
+		"death": {
+			"type": "bool",
+			"name": "Muerte",
+			"description": "Vibrar con: muerte.",
+			"default": false
+		},
+		"death-power": {
+			"type": "int",
+			"name": "Muerte: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "death",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"complete": {
+			"type": "bool",
+			"name": "Nivel completado",
+			"description": "Vibrar con: nivel completado.",
+			"default": false
+		},
+		"complete-power": {
+			"type": "int",
+			"name": "Nivel completado: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "complete",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"sfx": {
+			"type": "bool",
+			"name": "Cualquier efecto de sonido",
+			"description": "Vibrar con: cualquier efecto de sonido.",
+			"default": false
+		},
+		"sfx-power": {
+			"type": "int",
+			"name": "Cualquier efecto de sonido: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "sfx",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"vib-title-12": {
+			"type": "title",
+			"name": "Saltos y aterrizajes"
+		},
+		"ev-12": {
+			"type": "bool",
+			"name": "Salto normal",
+			"description": "Vibrar con: salto normal (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-12-power": {
+			"type": "int",
+			"name": "Salto normal: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-12",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-15": {
+			"type": "bool",
+			"name": "Salto del OVNI",
+			"description": "Vibrar con: salto del ovni (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-15-power": {
+			"type": "int",
+			"name": "Salto del OVNI: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-15",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-1": {
+			"type": "bool",
+			"name": "Aterrizaje mínimo",
+			"description": "Vibrar con: aterrizaje mínimo (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-1-power": {
+			"type": "int",
+			"name": "Aterrizaje mínimo: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-1",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-2": {
+			"type": "bool",
+			"name": "Aterrizaje pluma",
+			"description": "Vibrar con: aterrizaje pluma (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-2-power": {
+			"type": "int",
+			"name": "Aterrizaje pluma: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-2",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-3": {
+			"type": "bool",
+			"name": "Aterrizaje suave",
+			"description": "Vibrar con: aterrizaje suave (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-3-power": {
+			"type": "int",
+			"name": "Aterrizaje suave: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-3",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-4": {
+			"type": "bool",
+			"name": "Aterrizaje normal",
+			"description": "Vibrar con: aterrizaje normal (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-4-power": {
+			"type": "int",
+			"name": "Aterrizaje normal: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-4",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-5": {
+			"type": "bool",
+			"name": "Aterrizaje fuerte",
+			"description": "Vibrar con: aterrizaje fuerte (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-5-power": {
+			"type": "int",
+			"name": "Aterrizaje fuerte: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-5",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-6": {
+			"type": "bool",
+			"name": "Golpe en la cabeza",
+			"description": "Vibrar con: golpe en la cabeza (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-6-power": {
+			"type": "int",
+			"name": "Golpe en la cabeza: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-6",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-65": {
+			"type": "bool",
+			"name": "Caída baja",
+			"description": "Vibrar con: caída baja (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-65-power": {
+			"type": "int",
+			"name": "Caída baja: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-65",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-66": {
+			"type": "bool",
+			"name": "Caída media",
+			"description": "Vibrar con: caída media (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-66-power": {
+			"type": "int",
+			"name": "Caída media: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-66",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-67": {
+			"type": "bool",
+			"name": "Caída alta",
+			"description": "Vibrar con: caída alta (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-67-power": {
+			"type": "int",
+			"name": "Caída alta: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-67",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-68": {
+			"type": "bool",
+			"name": "Caída muy alta",
+			"description": "Vibrar con: caída muy alta (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-68-power": {
+			"type": "int",
+			"name": "Caída muy alta: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-68",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"vib-title-13": {
+			"type": "title",
+			"name": "Modos de juego"
+		},
+		"ev-13": {
+			"type": "bool",
+			"name": "Robot: inicio del impulso",
+			"description": "Vibrar con: robot: inicio del impulso (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-13-power": {
+			"type": "int",
+			"name": "Robot: inicio del impulso: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-13",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-14": {
+			"type": "bool",
+			"name": "Robot: fin del impulso",
+			"description": "Vibrar con: robot: fin del impulso (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-14-power": {
+			"type": "int",
+			"name": "Robot: fin del impulso: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-14",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-16": {
+			"type": "bool",
+			"name": "Nave: inicio del impulso",
+			"description": "Vibrar con: nave: inicio del impulso (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-16-power": {
+			"type": "int",
+			"name": "Nave: inicio del impulso: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-16",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-17": {
+			"type": "bool",
+			"name": "Nave: fin del impulso",
+			"description": "Vibrar con: nave: fin del impulso (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-17-power": {
+			"type": "int",
+			"name": "Nave: fin del impulso: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-17",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-18": {
+			"type": "bool",
+			"name": "Teletransporte de la araña",
+			"description": "Vibrar con: teletransporte de la araña (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-18-power": {
+			"type": "int",
+			"name": "Teletransporte de la araña: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-18",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-19": {
+			"type": "bool",
+			"name": "Cambio de la bola",
+			"description": "Vibrar con: cambio de la bola (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-19-power": {
+			"type": "int",
+			"name": "Cambio de la bola: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-19",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-20": {
+			"type": "bool",
+			"name": "Cambio del swing",
+			"description": "Vibrar con: cambio del swing (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-20-power": {
+			"type": "int",
+			"name": "Cambio del swing: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-20",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-21": {
+			"type": "bool",
+			"name": "Ola: pulsar",
+			"description": "Vibrar con: ola: pulsar (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-21-power": {
+			"type": "int",
+			"name": "Ola: pulsar: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-21",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-22": {
+			"type": "bool",
+			"name": "Ola: soltar",
+			"description": "Vibrar con: ola: soltar (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-22-power": {
+			"type": "int",
+			"name": "Ola: soltar: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-22",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-23": {
+			"type": "bool",
+			"name": "Dash: inicio",
+			"description": "Vibrar con: dash: inicio (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-23-power": {
+			"type": "int",
+			"name": "Dash: inicio: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-23",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-24": {
+			"type": "bool",
+			"name": "Dash: fin",
+			"description": "Vibrar con: dash: fin (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-24-power": {
+			"type": "int",
+			"name": "Dash: fin: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-24",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"vib-title-7": {
+			"type": "title",
+			"name": "Orbes"
+		},
+		"ev-7": {
+			"type": "bool",
+			"name": "Tocar un orbe",
+			"description": "Vibrar con: tocar un orbe (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-7-power": {
+			"type": "int",
+			"name": "Tocar un orbe: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-7",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-8": {
+			"type": "bool",
+			"name": "Activar un orbe",
+			"description": "Vibrar con: activar un orbe (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-8-power": {
+			"type": "int",
+			"name": "Activar un orbe: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-8",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-34": {
+			"type": "bool",
+			"name": "Orbe amarillo",
+			"description": "Vibrar con: orbe amarillo (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-34-power": {
+			"type": "int",
+			"name": "Orbe amarillo: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-34",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-35": {
+			"type": "bool",
+			"name": "Orbe rosa",
+			"description": "Vibrar con: orbe rosa (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-35-power": {
+			"type": "int",
+			"name": "Orbe rosa: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-35",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-36": {
+			"type": "bool",
+			"name": "Orbe rojo",
+			"description": "Vibrar con: orbe rojo (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-36-power": {
+			"type": "int",
+			"name": "Orbe rojo: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-36",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-37": {
+			"type": "bool",
+			"name": "Orbe de gravedad",
+			"description": "Vibrar con: orbe de gravedad (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-37-power": {
+			"type": "int",
+			"name": "Orbe de gravedad: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-37",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-38": {
+			"type": "bool",
+			"name": "Orbe verde",
+			"description": "Vibrar con: orbe verde (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-38-power": {
+			"type": "int",
+			"name": "Orbe verde: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-38",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-39": {
+			"type": "bool",
+			"name": "Orbe de caída",
+			"description": "Vibrar con: orbe de caída (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-39-power": {
+			"type": "int",
+			"name": "Orbe de caída: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-39",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-40": {
+			"type": "bool",
+			"name": "Orbe personalizado",
+			"description": "Vibrar con: orbe personalizado (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-40-power": {
+			"type": "int",
+			"name": "Orbe personalizado: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-40",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-41": {
+			"type": "bool",
+			"name": "Orbe dash",
+			"description": "Vibrar con: orbe dash (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-41-power": {
+			"type": "int",
+			"name": "Orbe dash: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-41",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-42": {
+			"type": "bool",
+			"name": "Orbe dash de gravedad",
+			"description": "Vibrar con: orbe dash de gravedad (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-42-power": {
+			"type": "int",
+			"name": "Orbe dash de gravedad: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-42",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-43": {
+			"type": "bool",
+			"name": "Orbe de araña",
+			"description": "Vibrar con: orbe de araña (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-43-power": {
+			"type": "int",
+			"name": "Orbe de araña: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-43",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-44": {
+			"type": "bool",
+			"name": "Orbe de teletransporte",
+			"description": "Vibrar con: orbe de teletransporte (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-44-power": {
+			"type": "int",
+			"name": "Orbe de teletransporte: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-44",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"vib-title-9": {
+			"type": "title",
+			"name": "Pads"
+		},
+		"ev-9": {
+			"type": "bool",
+			"name": "Activar un pad",
+			"description": "Vibrar con: activar un pad (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-9-power": {
+			"type": "int",
+			"name": "Activar un pad: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-9",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-45": {
+			"type": "bool",
+			"name": "Pad amarillo",
+			"description": "Vibrar con: pad amarillo (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-45-power": {
+			"type": "int",
+			"name": "Pad amarillo: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-45",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-46": {
+			"type": "bool",
+			"name": "Pad rosa",
+			"description": "Vibrar con: pad rosa (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-46-power": {
+			"type": "int",
+			"name": "Pad rosa: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-46",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-47": {
+			"type": "bool",
+			"name": "Pad rojo",
+			"description": "Vibrar con: pad rojo (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-47-power": {
+			"type": "int",
+			"name": "Pad rojo: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-47",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-48": {
+			"type": "bool",
+			"name": "Pad de gravedad",
+			"description": "Vibrar con: pad de gravedad (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-48-power": {
+			"type": "int",
+			"name": "Pad de gravedad: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-48",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-49": {
+			"type": "bool",
+			"name": "Pad de araña",
+			"description": "Vibrar con: pad de araña (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-49-power": {
+			"type": "int",
+			"name": "Pad de araña: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-49",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"vib-title-10": {
+			"type": "title",
+			"name": "Portales y gravedad"
+		},
+		"ev-10": {
+			"type": "bool",
+			"name": "Gravedad invertida",
+			"description": "Vibrar con: gravedad invertida (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-10-power": {
+			"type": "int",
+			"name": "Gravedad invertida: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-10",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-11": {
+			"type": "bool",
+			"name": "Gravedad restaurada",
+			"description": "Vibrar con: gravedad restaurada (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-11-power": {
+			"type": "int",
+			"name": "Gravedad restaurada: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-11",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-25": {
+			"type": "bool",
+			"name": "Teletransportado",
+			"description": "Vibrar con: teletransportado (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-25-power": {
+			"type": "int",
+			"name": "Teletransportado: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-25",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-26": {
+			"type": "bool",
+			"name": "Portal de cubo",
+			"description": "Vibrar con: portal de cubo (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-26-power": {
+			"type": "int",
+			"name": "Portal de cubo: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-26",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-27": {
+			"type": "bool",
+			"name": "Portal de nave",
+			"description": "Vibrar con: portal de nave (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-27-power": {
+			"type": "int",
+			"name": "Portal de nave: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-27",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-28": {
+			"type": "bool",
+			"name": "Portal de bola",
+			"description": "Vibrar con: portal de bola (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-28-power": {
+			"type": "int",
+			"name": "Portal de bola: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-28",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-29": {
+			"type": "bool",
+			"name": "Portal de OVNI",
+			"description": "Vibrar con: portal de ovni (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-29-power": {
+			"type": "int",
+			"name": "Portal de OVNI: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-29",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-30": {
+			"type": "bool",
+			"name": "Portal de ola",
+			"description": "Vibrar con: portal de ola (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-30-power": {
+			"type": "int",
+			"name": "Portal de ola: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-30",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-31": {
+			"type": "bool",
+			"name": "Portal de robot",
+			"description": "Vibrar con: portal de robot (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-31-power": {
+			"type": "int",
+			"name": "Portal de robot: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-31",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-32": {
+			"type": "bool",
+			"name": "Portal de araña",
+			"description": "Vibrar con: portal de araña (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-32-power": {
+			"type": "int",
+			"name": "Portal de araña: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-32",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-33": {
+			"type": "bool",
+			"name": "Portal de swing",
+			"description": "Vibrar con: portal de swing (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-33-power": {
+			"type": "int",
+			"name": "Portal de swing: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-33",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-50": {
+			"type": "bool",
+			"name": "Portal de gravedad (cambiar)",
+			"description": "Vibrar con: portal de gravedad (cambiar) (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-50-power": {
+			"type": "int",
+			"name": "Portal de gravedad (cambiar): intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-50",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-51": {
+			"type": "bool",
+			"name": "Portal de gravedad normal",
+			"description": "Vibrar con: portal de gravedad normal (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-51-power": {
+			"type": "int",
+			"name": "Portal de gravedad normal: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-51",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-52": {
+			"type": "bool",
+			"name": "Portal de gravedad invertida",
+			"description": "Vibrar con: portal de gravedad invertida (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-52-power": {
+			"type": "int",
+			"name": "Portal de gravedad invertida: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-52",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-53": {
+			"type": "bool",
+			"name": "Portal espejo",
+			"description": "Vibrar con: portal espejo (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-53-power": {
+			"type": "int",
+			"name": "Portal espejo: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-53",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-54": {
+			"type": "bool",
+			"name": "Portal espejo (quitar)",
+			"description": "Vibrar con: portal espejo (quitar) (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-54-power": {
+			"type": "int",
+			"name": "Portal espejo (quitar): intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-54",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-55": {
+			"type": "bool",
+			"name": "Portal de tamaño normal",
+			"description": "Vibrar con: portal de tamaño normal (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-55-power": {
+			"type": "int",
+			"name": "Portal de tamaño normal: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-55",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-56": {
+			"type": "bool",
+			"name": "Portal mini",
+			"description": "Vibrar con: portal mini (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-56-power": {
+			"type": "int",
+			"name": "Portal mini: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-56",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-57": {
+			"type": "bool",
+			"name": "Portal dual (activar)",
+			"description": "Vibrar con: portal dual (activar) (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-57-power": {
+			"type": "int",
+			"name": "Portal dual (activar): intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-57",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-58": {
+			"type": "bool",
+			"name": "Portal dual (quitar)",
+			"description": "Vibrar con: portal dual (quitar) (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-58-power": {
+			"type": "int",
+			"name": "Portal dual (quitar): intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-58",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-59": {
+			"type": "bool",
+			"name": "Portal de teletransporte",
+			"description": "Vibrar con: portal de teletransporte (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-59-power": {
+			"type": "int",
+			"name": "Portal de teletransporte: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-59",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"vib-title-60": {
+			"type": "title",
+			"name": "Objetos"
+		},
+		"ev-60": {
+			"type": "bool",
+			"name": "Checkpoint",
+			"description": "Vibrar con: checkpoint (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-60-power": {
+			"type": "int",
+			"name": "Checkpoint: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-60",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-61": {
+			"type": "bool",
+			"name": "Destruir un bloque",
+			"description": "Vibrar con: destruir un bloque (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-61-power": {
+			"type": "int",
+			"name": "Destruir un bloque: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-61",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-62": {
+			"type": "bool",
+			"name": "Moneda de usuario",
+			"description": "Vibrar con: moneda de usuario (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-62-power": {
+			"type": "int",
+			"name": "Moneda de usuario: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-62",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-63": {
+			"type": "bool",
+			"name": "Recoger un ítem",
+			"description": "Vibrar con: recoger un ítem (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-63-power": {
+			"type": "int",
+			"name": "Recoger un ítem: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-63",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-64": {
+			"type": "bool",
+			"name": "Reaparecer en un checkpoint",
+			"description": "Vibrar con: reaparecer en un checkpoint (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-64-power": {
+			"type": "int",
+			"name": "Reaparecer en un checkpoint: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-64",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"vib-title-69": {
+			"type": "title",
+			"name": "Controles"
+		},
+		"ev-69": {
+			"type": "bool",
+			"name": "Pulsar salto",
+			"description": "Vibrar con: pulsar salto (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-69-power": {
+			"type": "int",
+			"name": "Pulsar salto: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-69",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-70": {
+			"type": "bool",
+			"name": "Soltar salto",
+			"description": "Vibrar con: soltar salto (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-70-power": {
+			"type": "int",
+			"name": "Soltar salto: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-70",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-71": {
+			"type": "bool",
+			"name": "Pulsar izquierda",
+			"description": "Vibrar con: pulsar izquierda (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-71-power": {
+			"type": "int",
+			"name": "Pulsar izquierda: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-71",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-72": {
+			"type": "bool",
+			"name": "Soltar izquierda",
+			"description": "Vibrar con: soltar izquierda (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-72-power": {
+			"type": "int",
+			"name": "Soltar izquierda: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-72",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-73": {
+			"type": "bool",
+			"name": "Pulsar derecha",
+			"description": "Vibrar con: pulsar derecha (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-73-power": {
+			"type": "int",
+			"name": "Pulsar derecha: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-73",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
+		},
+		"ev-74": {
+			"type": "bool",
+			"name": "Soltar derecha",
+			"description": "Vibrar con: soltar derecha (el mismo evento que usa el trigger Event).",
+			"default": false
+		},
+		"ev-74-power": {
+			"type": "int",
+			"name": "Soltar derecha: intensidad (%)",
+			"default": 50,
+			"min": 5,
+			"max": 100,
+			"enable-if": "ev-74",
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 5,
+				"input": true
+			}
 		}
 	}
 }

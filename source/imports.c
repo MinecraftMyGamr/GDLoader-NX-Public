@@ -1264,6 +1264,7 @@ void *imports_lookup(const char *name) {
   if (!strcmp(name, "gdloader_game_state")) return (void *)gdloader_game_state;   /* for the Switch Optimizer mod */
   if (!strcmp(name, "gdloader_poll_quit")) return (void *)gdloader_poll_quit;
   if (!strcmp(name, "gdloader_level_input")) return (void *)gdloader_level_input;
+  if (!strcmp(name, "gdloader_rumble")) return (void *)gdloader_rumble;
   for (size_t i = 0; i < sizeof(g_imports) / sizeof(g_imports[0]); i++)
     if (!strcmp(g_imports[i].name, name)) return g_imports[i].addr;
   if (name[0] == 'g' && name[1] == 'l') {

@@ -119,6 +119,9 @@ En `mods/switch-optimizer/` hay un mod de Geode hecho para la Switch:
   modo de 2 jugadores.
 - Mueve al jugador con el mando dentro de los niveles. **Sin este mod, en los niveles de plataforma el mando solo
   puede saltar:** la versión de Android no tiene controles de plataforma por teclado y cualquier tecla salta.
+- Vibración del mando (HD rumble) por evento: muerte, nivel completado, cualquier efecto de sonido y los 74 eventos
+  del trigger Event (saltos, aterrizajes, orbes, pads, portales…). Todo viene **apagado**; cada evento tiene su
+  casilla y su intensidad propia. Se configura en los ajustes del mod o con el botón **Vibracion** del menú de pausa.
 
 Descarga el `.geode` de [Releases](../../releases) y cópialo a `sd:/switch/gdash/game/geode/mods/`.
 
