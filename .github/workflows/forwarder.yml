@@ -1,0 +1,59 @@
+name: Forwarder NSP parts
+
+# Builds everything the forwarder NSP needs except the keys: the NSP itself is packed on the user's PC with
+# their own prod.keys (never uploaded). The forwarder only loads sdmc:/switch/gdash/gdloader.nro, so updating
+# the .nro never requires reinstalling it.
+on:
+  push:
+    paths:
+      - 'nsp/**'
+      - '.github/workflows/forwarder.yml'
+  workflow_dispatch:
+
+env:
+  TITLE_ID: 0100f1a5d0c40000
+
+jobs:
+  exefs:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkita64:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build nx-hbloader pointing at gdloader.nro
+        run: |
+          git clone -q https://github.com/switchbrew/nx-hbloader.git /tmp/hbl
+          cd /tmp/hbl && git checkout -q 82b95122c5ae8dc059bf23893ba7623c72c86773
+          sed -i 's|#define DEFAULT_NRO "sdmc:/hbmenu.nro"|#define DEFAULT_NRO "sdmc:/switch/gdash/gdloader.nro"|' source/main.c
+          grep -q 'sdmc:/switch/gdash/gdloader.nro' source/main.c
+          make -j$(nproc)
+      - name: ExeFS and control
+        run: |
+          mkdir -p out/exefs out/control
+          cp /tmp/hbl/hbl.nso out/exefs/main
+          $DEVKITPRO/tools/bin/npdmtool nsp/npdm.json out/exefs/main.npdm
+          $DEVKITPRO/tools/bin/nacptool --create "Geometry Dash" "GDLoader-NX" "1.0.0" out/control/control.nacp --titleid=$TITLE_ID
+          # StartupUserAccount = Required: the HOME menu asks for the profile before launching
+          printf '\001' | dd of=out/control/control.nacp bs=1 seek=$((0x3025)) conv=notrunc status=none
+          # optional 256x256 JPEG cover: put your own at nsp/icon.jpg
+          if [ -f nsp/icon.jpg ]; then cp nsp/icon.jpg out/control/icon_AmericanEnglish.dat; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forwarder-parts
+          path: out
+
+  hacbrewpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cross-compile hacBrewPack for Windows
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y gcc-mingw-w64-x86-64 >/dev/null
+          git clone -q --recursive https://github.com/rlaphoenix/hacBrewPack.git hbp
+          cd hbp && git checkout -q 745b16ecfc9ce055743067d200572204cb2aac6c && git submodule update -q --init --recursive
+          cp config.mk.template config.mk
+          make -s CC=x86_64-w64-mingw32-gcc AR=x86_64-w64-mingw32-ar WINDOWS_BUILD=1 \
+               LDFLAGS="-static -lmbedtls -lmbedx509 -lmbedcrypto"
+          mkdir -p ../out && cp hacbrewpack ../out/hacbrewpack.exe 2>/dev/null || cp hacbrewpack.exe ../out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hacbrewpack-windows
+          path: out

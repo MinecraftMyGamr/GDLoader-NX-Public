@@ -1,0 +1,24 @@
+name: Switch Optimizer mod
+
+on:
+  push:
+    paths:
+      - 'mods/switch-optimizer/**'
+      - '.github/workflows/mod.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: geode-sdk/build-geode-mod@main
+        id: build
+        with:
+          path: mods/switch-optimizer
+          target: Android64
+          sdk: given
+      - uses: actions/upload-artifact@v4
+        with:
+          name: switch-optimizer
+          path: ${{ steps.build.outputs.build-output }}/*.geode

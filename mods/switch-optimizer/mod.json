@@ -1,0 +1,35 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"android": "2.2091"
+	},
+	"id": "minecraftmygamr.switch-optimizer",
+	"name": "Switch Optimizer",
+	"version": "v1.2.0",
+	"developer": "MinecraftMyGamr",
+	"description": "Optimizaciones para GD en Nintendo Switch (GDLoader-NX)",
+	"settings": {
+		"keep-level-textures": {
+			"type": "bool",
+			"name": "Conservar texturas de nivel",
+			"description": "GD descarga el fondo, el suelo, la decoración y el efecto de muerte del nivel al salir, y luego vuelve a decodificar sus PNG. Mantenerlos en memoria reduce el tirón al entrar y salir de niveles.",
+			"default": true
+		},
+		"texture-cache-size": {
+			"type": "int",
+			"name": "Texturas conservadas",
+			"description": "Cuántas texturas de nivel se guardan como máximo (las más antiguas se liberan).",
+			"default": 24,
+			"min": 4,
+			"max": 96
+		},
+		"max-particles": {
+			"type": "int",
+			"name": "Máximo de partículas por emisor",
+			"description": "Limita las partículas de cada emisor en niveles pesados. 0 = sin límite (como el juego original).",
+			"default": 0,
+			"min": 0,
+			"max": 1000
+		}
+	}
+}
