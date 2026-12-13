@@ -9,9 +9,11 @@ using namespace geode::prelude;
 extern "C" __attribute__((weak)) void gdloader_game_state(int inLevel, int menuOverlay, int twoPlayer, int platformer);
 // GDLoader-NX asks to leave the level (2-player level started without one Joy-Con per player)
 extern "C" __attribute__((weak)) int gdloader_poll_quit();
+// GDLoader-NX: controller buttons for the level (GD's Android build has no keyboard platformer controls)
+extern "C" __attribute__((weak)) int gdloader_level_input();
 
 namespace {
-    int g_two = 0, g_plat = 0;
+    int g_two = 0, g_plat = 0, g_prev = 0;
 
     void report(int inLevel, int overlay) {
         if (gdloader_game_state) gdloader_game_state(inLevel, overlay, g_two, g_plat);
@@ -25,7 +27,21 @@ class $modify(SwitchStatePlayLayer, PlayLayer) {
         g_plat = m_isPlatformer ? 1 : 0;
         report(1, 0);
         if (gdloader_poll_quit) this->schedule(schedule_selector(SwitchStatePlayLayer::switchPoll), 0.1f);
+        g_prev = 0;
+        if (gdloader_level_input) this->schedule(schedule_selector(SwitchStatePlayLayer::switchInput));
         return true;
+    }
+    // press / release GD's buttons like the touch controls do: 1 jump, 2 left, 3 right
+    void switchInput(float) {
+        int now = gdloader_level_input();
+        int changed = now ^ g_prev;
+        if (!changed) return;
+        g_prev = now;
+        static const struct { int bit, button; bool p1; } map[] = {
+            {1, 1, true}, {2, 2, true}, {4, 3, true}, {16, 1, false}, {32, 2, false}, {64, 3, false},
+        };
+        for (auto const& m : map)
+            if (changed & m.bit) this->handleButton((now & m.bit) != 0, m.button, m.p1);
     }
     void switchPoll(float) {
         if (!gdloader_poll_quit()) return;

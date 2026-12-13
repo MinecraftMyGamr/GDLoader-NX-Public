@@ -279,6 +279,13 @@ void __libnx_exception_handler(ThreadExceptionDump *ctx) {
 /* ------------------------------------------------------------------ */
 /* watchdog: if no frame completes for a while, pause each thread and log where it is */
 static volatile uint64_t g_frame;
+
+/* In-level buttons for the Switch Optimizer mod, which presses them with GJBaseGameLayer::handleButton.
+   GD's Android build has no keyboard platformer controls (every key just jumps), so inside a level the
+   controller goes through the mod. bits: 1 P1 jump, 2 P1 left, 4 P1 right, 16 P2 jump, 32 P2 left, 64 P2 right */
+static volatile int g_lvl_input;
+static volatile uint64_t g_lvl_poll_frame = (uint64_t)-1000;
+int gdloader_level_input(void) { g_lvl_poll_frame = g_frame; return g_lvl_input; }
 static volatile int g_quit;
 static Thread g_watchdog;
 
@@ -788,12 +795,36 @@ static void game_main(void *arg) {
       }
     }
 
+    {
+      int lvl = 0;
+      if (g_in_play && !cur_ctx) {
+        int p1[4], p2[4];
+        if (g_two_active) {
+          read_single(&g_pad, p1);
+          read_single(&g_pad2, p2);
+          lvl = p1[0] | p1[2] << 1 | p1[3] << 2 | p2[0] << 4 | p2[2] << 5 | p2[3] << 6;
+        } else if (g_solo) {
+          read_single(&g_pad, p1);
+          lvl = p1[0] | p1[2] << 1 | p1[3] << 2;
+        } else {
+          lvl = !!(held & (HidNpadButton_A | HidNpadButton_ZR | HidNpadButton_R | HidNpadButton_Up))
+              | (!!(held & HidNpadButton_Left) || st.x < -16000) << 1
+              | (!!(held & HidNpadButton_Right) || st.x > 16000) << 2;
+        }
+      }
+      g_lvl_input = lvl;
+    }
+    /* the mod is reading the buttons (it polls every frame while a level runs): no keyboard keys in the level */
+    int mod_drives = g_in_play && g_frame - g_lvl_poll_frame < 30;
+
     if (kbd) {
       /* Android keycodes: SPACE 62, DPAD_UP 19, DPAD_DOWN 20, DPAD_LEFT 21, DPAD_RIGHT 22, W 51, S 47, A 29, D 32.
          The stick only moves sideways (and down): pushing it up never jumps. */
       static const int kc[9] = {62, 19, 20, 21, 22, 51, 47, 29, 32};
       int want[9] = {0};
-      if (g_two_active) {
+      if (mod_drives) {
+        /* all keys released */
+      } else if (g_two_active) {
         if (!cur_ctx) {   /* 2-player: player 1 = W/S/A/D, player 2 = arrows */
           int p1[4], p2[4];
           read_single(&g_pad, p1);

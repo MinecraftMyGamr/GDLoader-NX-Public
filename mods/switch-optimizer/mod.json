@@ -5,7 +5,7 @@
 	},
 	"id": "minecraftmygamr.switch-optimizer",
 	"name": "Switch Optimizer",
-	"version": "v1.2.0",
+	"version": "v1.3.0",
 	"developer": "MinecraftMyGamr",
 	"description": "Optimizaciones para GD en Nintendo Switch (GDLoader-NX)",
 	"settings": {

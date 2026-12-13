@@ -87,7 +87,7 @@ Al arrancar:
 ## Controles
 
 **Modo portátil (Joy-Con puestos):** pantalla táctil, **A / ZR / R** = saltar, **B** = atrás en menús,
-**+** = pausa/atrás, cruceta y stick = moverse en plataforma (el stick no salta al empujarlo hacia arriba).
+**+** = pausa/atrás, cruceta y stick = moverse en plataforma (el stick no salta al empujarlo hacia arriba; moverse en plataforma necesita el mod Switch Optimizer).
 
 **En dock o con los Joy-Con fuera:** el **stick izquierdo mueve un cursor** en los menús, **A** = clic,
 **B** = atrás, **stick derecho** = desplazar listas (solo arriba/abajo). Dentro de un nivel el cursor solo aparece
@@ -117,6 +117,8 @@ En `mods/switch-optimizer/` hay un mod de Geode hecho para la Switch:
 - Permite limitar las partículas.
 - Le avisa al cargador qué pasa en el nivel (pausa, 2 jugadores), necesario para el cursor en la pausa y el
   modo de 2 jugadores.
+- Mueve al jugador con el mando dentro de los niveles. **Sin este mod, en los niveles de plataforma el mando solo
+  puede saltar:** la versión de Android no tiene controles de plataforma por teclado y cualquier tecla salta.
 
 Descarga el `.geode` de [Releases](../../releases) y cópialo a `sd:/switch/gdash/game/geode/mods/`.
 
